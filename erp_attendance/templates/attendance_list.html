@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Attendance Records</h2>
+<form method="get" class="row g-3 mb-4 align-items-end">
+  <div class="col-md-4">
+    <label class="form-label">Filter by status</label>
+    <select name="status" class="form-select">
+      <option value="">All statuses</option>
+      {% for status in status_choices %}
+      <option value="{{ status }}" {% if selected_status == status %}selected{% endif %}>{{ status }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Filter by date</label>
+    <input type="date" name="date" value="{{ selected_date }}" class="form-control" />
+  </div>
+  <div class="col-md-4">
+    <button type="submit" class="btn btn-primary w-100">Apply filters</button>
+  </div>
+</form>
+<div class="table-responsive">
+  <table class="table table-striped table-hover">
+    <thead class="table-light">
+      <tr><th>Employee</th><th>Date</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for record in records %}
+      <tr>
+        <td>{{ record.employee.user.get_full_name }}</td>
+        <td>{{ record.date }}</td>
+        <td>
+          {% if record.status == "Present" %}
+            <span class="badge bg-success">{{ record.status }}</span>
+          {% elif record.status == "Absent" %}
+            <span class="badge bg-danger">{{ record.status }}</span>
+          {% else %}
+            <span class="badge bg-warning text-dark">{{ record.status }}</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3" class="text-center">No attendance records found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

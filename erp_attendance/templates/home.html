@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="py-5 text-center">
+  <h1 class="display-5 fw-bold">ERP Attendance made simple</h1>
+  <p class="lead text-muted">Track employee attendance, generate reports, and manage HR workflows from one clean dashboard.</p>
+  <div class="d-flex justify-content-center gap-3 mt-4">
+    <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Login</a>
+    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-lg">Dashboard</a>
+  </div>
+</div>
+
+<div class="row g-4 py-4 text-center">
+  <div class="col-md-4">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h5 class="card-title">Attendance Tracking</h5>
+        <p class="card-text text-muted">Employees can mark attendance and HR can review records instantly.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h5 class="card-title">Reports & Exports</h5>
+        <p class="card-text text-muted">Generate daily/monthly reports or export attendance data to CSV and Excel.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h5 class="card-title">Role-Based Access</h5>
+        <p class="card-text text-muted">Admin, HR and employee views are tailored to each user role.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

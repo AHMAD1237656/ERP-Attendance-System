@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Employee Dashboard</h2>
+<p>Welcome {{ request.user.username }} (Employee)</p>
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Present</h5>
+        <p class="display-6 text-success">{{ stats.present }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Absent</h5>
+        <p class="display-6 text-danger">{{ stats.absent }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Late</h5>
+        <p class="display-6 text-warning">{{ stats.late }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Today</h5>
+        <p class="h4">
+          {% if stats.today_status %}
+            {{ stats.today_status.status }}
+          {% else %}
+            Not marked
+          {% endif %}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="d-flex gap-2 mb-3">
+  <a href="{% url 'mark_attendance' %}" class="btn btn-success">Mark Attendance</a>
+  <a href="{% url 'attendance_list' %}" class="btn btn-primary">View Records</a>
+</div>
+{% endblock %}

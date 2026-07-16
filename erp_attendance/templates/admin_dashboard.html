@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<p>Welcome {{ request.user.username }} (Admin)</p>
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Employees</h5>
+        <p class="display-6">{{ stats.employees }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Total Attendance</h5>
+        <p class="display-6">{{ stats.total_attendance }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-2">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Present Today</h5>
+        <p class="display-6 text-success">{{ stats.present_today }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-2">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Absent Today</h5>
+        <p class="display-6 text-danger">{{ stats.absent_today }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-2">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Late Today</h5>
+        <p class="display-6 text-warning">{{ stats.late_today }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row gy-3 mb-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">Attendance Status Distribution</h5>
+        <canvas id="adminStatusChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="row g-3">
+      <div class="col-md-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title">HR Dashboard</h5>
+            <p class="card-text">Manage employees, attendance records, and exports.</p>
+            <a href="{% url 'hr_dashboard' %}" class="btn btn-primary">Open HR Dashboard</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title">Attendance Reports</h5>
+            <p class="card-text">View daily and monthly attendance reports.</p>
+            <a href="{% url 'daily_report' %}" class="btn btn-success">Daily Report</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title">Export Data</h5>
+            <p class="card-text">Download attendance records as CSV or Excel.</p>
+            <a href="{% url 'export_csv' %}" class="btn btn-outline-success me-2">CSV</a>
+            <a href="{% url 'export_excel' %}" class="btn btn-outline-info">Excel</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const adminLabels = [
+    {% for item in status_summary %}
+      '{{ item.status }}',{% endfor %}
+  ];
+  const adminData = [
+    {% for item in status_summary %}
+      {{ item.count }},{% endfor %}
+  ];
+  const ctxAdmin = document.getElementById('adminStatusChart');
+  if (ctxAdmin) {
+    new Chart(ctxAdmin, {
+      type: 'doughnut',
+      data: {
+        labels: adminLabels,
+        datasets: [{
+          data: adminData,
+          backgroundColor: ['#198754', '#dc3545', '#ffc107'],
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+  }
+</script>
+{% endblock %}
